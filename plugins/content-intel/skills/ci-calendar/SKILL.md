@@ -21,7 +21,7 @@ task prompt in `docs/SCHEDULED-TASKS.md`.
 Run `references/guards.md` verbatim, in order, before anything below. Per
 its gate table, `ci-calendar` checks no `gates.*` entry (reads only) and
 skips the budget-reservation step entirely (it never calls
-`mcp__composio__*`) — but it still needs `_state/capabilities.json` to
+a Composio tool (any tool whose name ends in `COMPOSIO_…`; see `references/composio-conventions.md` §Tool names)) — but it still needs `_state/capabilities.json` to
 exist (guard step 3's missing-file rule applies to every skill except
 `ci-init`/`ci-doctor`) and still runs the staleness check (step 5): a stale
 banner does not block `ci-calendar`, it only sets `stale_data: true` in the

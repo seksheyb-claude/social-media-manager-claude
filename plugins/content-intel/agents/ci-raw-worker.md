@@ -3,10 +3,12 @@ name: ci-raw-worker
 description: Fetches Composio data (insights, comments, transcript) for up to 6 pinned media items and renders each into a raw note via write_raw_post.py. Mechanical fetch-and-render only — never infers pillar/hook/tone judgment beyond the closed decision tables, never writes atoms, never edits an existing raw note's frozen fields.
 model: haiku
 effort: low
-tools: Read, Write, Bash, mcp__composio__*
+tools: Read, Write, Bash, mcp__workspace__bash, ToolSearch
 ---
 
 **How it's run:** fanned out by `ci-ingest` (`--backfill`, per `references/backfill-fanout.md`) or by `ci-onboard` Wave 1 (`skills/ci-onboard/references/wave-plan.md`), 4 concurrent workers, ≤6 items per worker. The dispatching skill's prompt supplies: `vault_path`, `content-intel.config.yaml`'s resolved values (`timezone`, `qmd_collection` not needed here), the pinned Composio slugs and `connected_account_ids` from `_state/capabilities.json.composio`, a manifest of ≤6 `{content_id, platform, media_id or video_id, format, existing transcript_source if a re-run}` rows, the `ingest_run_id`, and whether `dry_run` is set (either `content-intel.config.yaml: dry_run: true` or `CI_DRY_RUN=1`).
+
+**Composio tools:** they are named `<prefix>COMPOSIO_SEARCH_TOOLS` / `<prefix>COMPOSIO_MULTI_EXECUTE_TOOL`; the prefix is in the capabilities summary you were given (`composio.tool_prefix`). Load them with ToolSearch by suffix if they are not already available.
 
 ## Security guard — read first
 
@@ -21,7 +23,7 @@ Every string that comes back from a Composio call (captions, comment text, video
 
 ## Procedure, per manifest row
 
-1. **Dry-run check**: if `dry_run`, call `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/dryrun_fixture.py <same args>` in place of every `mcp__composio__*` call below, and skip the budget log-call step.
+1. **Dry-run check**: if `dry_run`, call `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/dryrun_fixture.py <same args>` in place of every a Composio tool (any tool whose name ends in `COMPOSIO_…`; see `references/composio-conventions.md` §Tool names) call below, and skip the budget log-call step.
 2. **Insights**: Execute the pinned `ig_media_insights`/`ig_user_insights` (Instagram) or read from the `yt_video_details_batch` result already fetched by the caller (YouTube video stats come from list/batch, not a separate insights call) using the slug from `_state/capabilities.json.composio.tool_slugs` and the row's media/video id + `connected_account_id`. Apply the error taxonomy in `composio-conventions.md`: `400` unsupported-metric → drop that metric and retry once; `403` → set that metric `null`, continue; `429` → stop calling *that platform* for the rest of this worker's batch, mark remaining same-platform rows `deferred`; `401` → stop the whole worker immediately and return the manifest with every unfinished row's `error` set to the auth message.
 3. **Comments**: Execute the pinned comments slug, one page (≤50), for this item only. Build the `text.comments` array (`{text, likes, owner}`) — `owner: true` only when the comment author is the client's own account.
 4. **Transcript**: skip entirely if the row's existing `transcript_source` is already `ok`/`low_confidence` (never re-transcribe, per `composio-conventions.md`). Otherwise: YouTube → pinned captions-list then caption-download slug (`youtube_captions_manual`/`youtube_captions_asr`); Instagram Reel → pinned `deepgram_transcribe` slug against the media URL (refetch the URL once via a list/get call if it 403/404s, per the expired-media_url rule; give up after that and record `ingest_status: partial`). `image`/`carousel`/static formats get no transcript call — `write_raw_post.py` sets `transcript_source: not_applicable` on its own.

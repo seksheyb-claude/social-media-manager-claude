@@ -2,11 +2,36 @@
 
 The Composio MCP server (`https://connect.composio.dev/mcp`, registered in
 `.mcp.json`) is a **meta-tool** server: it does not expose one MCP tool per
-underlying action (no `mcp__composio__get_ig_user_media` etc.). It exposes a
+underlying action (no per-app tool names). It exposes a
 small fixed set of meta tools that search for and execute *named, versioned*
 platform actions (what Composio calls "tools" or "actions", identified by a
 **slug** like `INSTAGRAM_GET_IG_USER_MEDIA`). Every `ci-*` skill goes through
 these meta tools; none of them ever guesses or hardcodes a slug.
+
+## Tool names (read this before looking for Composio)
+
+The Composio server exposes the SAME meta-tools everywhere, but the MCP
+prefix differs by host:
+
+| host | how Composio is connected | tool name prefix |
+|---|---|---|
+| Claude Code (CLI, desktop Code tab) | the plugin's `.mcp.json` HTTP server, authenticated once via `/mcp` | `mcp__composio__` (may also appear as `mcp__plugin_content-intel_composio__`) |
+| Cowork / claude.ai connectors | Composio added as a claude.ai connector | `mcp__<connector-uuid>__` |
+
+Therefore skills and agents identify Composio tools by **suffix**, never by
+prefix. The meta-tools, by exact suffix:
+
+- `COMPOSIO_SEARCH_TOOLS` — natural-language discovery of app tools; returns slugs + schemas
+- `COMPOSIO_GET_TOOL_SCHEMAS` — full input schema for given slugs (the doctor uses it for the publish-shape check, no execution)
+- `COMPOSIO_MULTI_EXECUTE_TOOL` — execute one or more app tools by slug with arguments (one call = one execution each for budget purposes)
+- `COMPOSIO_MANAGE_CONNECTIONS` / `COMPOSIO_WAIT_FOR_CONNECTIONS` — list, create and wait for connected accounts (the doctor lists connected accounts; creating a connection returns a link the CLIENT opens)
+- `COMPOSIO_REMOTE_WORKBENCH` / `COMPOSIO_REMOTE_BASH_TOOL` — remote code execution; content-intel never uses them
+
+"Is Composio available?" = "is any tool ending in `COMPOSIO_SEARCH_TOOLS`
+loaded (or loadable via ToolSearch)?". `ci-doctor` records the prefix it saw
+as `composio.tool_prefix` in `_state/capabilities.json`; later skills use that
+prefix verbatim. If the tool is deferred, load it with ToolSearch by suffix
+(`ToolSearch "COMPOSIO_SEARCH_TOOLS"`).
 
 ## Meta tools
 

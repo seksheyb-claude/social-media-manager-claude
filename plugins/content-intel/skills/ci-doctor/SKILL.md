@@ -36,7 +36,7 @@ reservation) — see §2 below for the actual estimate to pass.
 
 ## 1. Composio reachability (before anything else)
 
-Check whether any `mcp__composio__*` tool is available to you right now. If
+Check whether any a Composio tool (any tool whose name ends in `COMPOSIO_…`; see `references/composio-conventions.md` §Tool names) tool is available to you right now. If
 none is: stop and print exactly:
 
 ```

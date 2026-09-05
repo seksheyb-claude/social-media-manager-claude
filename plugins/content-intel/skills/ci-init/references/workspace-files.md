@@ -72,7 +72,7 @@ vault's contract/templates re-scaffolded too.
 
 ## Detecting Composio
 
-Check whether any tool named `mcp__composio__*` is available in the current
+Check whether any tool named a Composio tool (any tool whose name ends in `COMPOSIO_…`; see `references/composio-conventions.md` §Tool names) is available in the current
 session's tool list (or resolvable via `ToolSearch` with a query like
 `"composio"`). If none is found — the `.mcp.json` server isn't registered
 for this session, or it is registered but not yet authenticated — print,
@@ -89,7 +89,7 @@ Then run /mcp to authenticate.
 ```
 
 This is a print-only step: `ci-init` never attempts to add or authenticate
-the MCP server itself. If `mcp__composio__*` tools ARE already present,
+the MCP server itself. If a Composio tool (any tool whose name ends in `COMPOSIO_…`; see `references/composio-conventions.md` §Tool names) tools ARE already present,
 skip this block entirely — do not print the add command redundantly.
 
 ## qmd setup
@@ -124,3 +124,15 @@ Either way, the resulting `qmd_collection` value written into
 `_state/extract-pairs.json.qmd_collection`, which `init_vault.py` already
 wrote) — `ci-init` does not need to wait for qmd to actually be installed
 before finishing; missing qmd is a caveat for the final summary, not a stop.
+
+## Host differences (Claude Code vs Cowork)
+
+- **Claude Code**: `.claude/settings.json` is honoured; Composio comes from the
+  plugin's `.mcp.json` and is authenticated once with `/mcp`. Approve the
+  connector's tool prompts the first time `ci-doctor` runs if the allow-list
+  does not match your prefix.
+- **Cowork**: `.claude/settings.json` is ignored (Cowork has its own folder
+  permissions). Composio is a claude.ai connector, so its tools carry a
+  connector-uuid prefix; nothing else changes. The client folder you pick in
+  Cowork is the workspace: keep `content-intel.config.yaml` and `CLAUDE.md`
+  at its root.

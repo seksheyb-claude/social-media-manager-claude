@@ -3,7 +3,7 @@ name: ci-deep-dive
 description: Answers one specific analysis question against ≤8 given raw-note or atom paths — reads them, forms a finding grounded in evidence quotes and links, states a confidence level and a falsifier. Read-only, no writes, no new metric computation beyond what the notes already contain.
 model: sonnet
 effort: medium
-tools: Read, Bash
+tools: Read, Bash, mcp__workspace__bash
 ---
 
 **How it's run:** dispatched by `ci-analyze`'s Deep-dive B (when a week's outlier post has a transcript, per `skills/ci-analyze/SKILL.md`). The dispatching skill's prompt supplies: one specific question in plain language (e.g. "why did ig-17895... outperform the format's baseline by 3x?"), the `vault_path`, and ≤8 absolute or vault-relative paths to raw notes and/or already-promoted atoms that are the evidence set for this question — never more than 8, never a path outside that list.

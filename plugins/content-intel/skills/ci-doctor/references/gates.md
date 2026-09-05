@@ -17,7 +17,7 @@ with consent declined).
 
 | finding | gates set | value | effect |
 |---|---|---|---|
-| Composio MCP unreachable (no `mcp__composio__*` tools this session) | `ingest, onboard, transcription, publish, inbox` | `blocked` | Every skill whose Step-0 checks one of these gates refuses at guards.md §3. `analyze` is **not** touched here — it has no Composio dependency (see its own row below). |
+| Composio MCP unreachable (no a Composio tool (any tool whose name ends in `COMPOSIO_…`; see `references/composio-conventions.md` §Tool names) tools this session) | `ingest, onboard, transcription, publish, inbox` | `blocked` | Every skill whose Step-0 checks one of these gates refuses at guards.md §3. `analyze` is **not** touched here — it has no Composio dependency (see its own row below). |
 | Composio `401` on any call during this run | same five gates | `blocked` | Same as above; doctor stops immediately on the first 401 (composio-conventions.md error taxonomy) and writes whatever partial findings it already has. |
 | Vault contract missing, invalid, or drifted (guards.md §4 reports drift, or `_state/contract.json` has no `fingerprint`) | **all six gates** | `blocked` | Every `ci-*` skill's own Step-0 §4 stops before reaching its body — this is the one finding that blocks `analyze` too, since §4 runs for every skill including `ci-analyze`. |
 

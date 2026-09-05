@@ -114,7 +114,7 @@ rule (Step 1 below), which is specific to this skill, not the shared preamble.
    literal string `${CLAUDE_PLUGIN_ROOT}`, never a resolved path.
 
 9. **Detect Composio.** Per `references/workspace-files.md` ("Detecting
-   Composio"): if no `mcp__composio__*` tool is available this session,
+   Composio"): if no a Composio tool (any tool whose name ends in `COMPOSIO_…`; see `references/composio-conventions.md` §Tool names) tool is available this session,
    print the `claude mcp add --transport http composio
    https://connect.composio.dev/mcp` line followed by "Then run /mcp to
    authenticate." verbatim. Skip this block if Composio tools are already

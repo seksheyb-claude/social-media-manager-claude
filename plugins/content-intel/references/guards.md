@@ -11,7 +11,7 @@ order since each one narrows what the later steps are allowed to assume.
 Before anything else, determine `dry_run`: true when `content-intel.config.yaml`
 has `dry_run: true` OR the environment variable `CI_DRY_RUN=1` is set (either
 one is sufficient). Hold this value for the rest of the run. When `dry_run` is
-true, the skill must never call an `mcp__composio__*` tool for the rest of its
+true, the skill must never call an a Composio tool (any tool whose name ends in `COMPOSIO_…`; see `references/composio-conventions.md` §Tool names) tool for the rest of its
 execution — every place this preamble or the skill body would call Composio,
 call `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/dryrun_fixture.py <same args>`
 instead, which serves canned fixture JSON from `tests/fixtures/composio/` shaped
@@ -157,7 +157,7 @@ must treat it as a hard stop rather than merely annotating).
 
 ## 6. Budget reservation (Composio-calling skills only)
 
-Skills that will call `mcp__composio__*` this run (`ci-ingest`, `ci-onboard`,
+Skills that will call a Composio tool (any tool whose name ends in `COMPOSIO_…`; see `references/composio-conventions.md` §Tool names) this run (`ci-ingest`, `ci-onboard`,
 `ci-doctor`) — skip this step entirely for `ci-analyze`, `ci-calendar`,
 `ci-ask`, `ci-status`, `ci-schedule`, which never call Composio — reserve
 budget before making the first call:

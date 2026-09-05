@@ -74,6 +74,28 @@ Open a new directory for each client workspace, then:
 
 See `/ci-status` to check config and capabilities at any time.
 
+
+## Running in Cowork (Claude desktop) vs Claude Code
+
+content-intel is a folder-scoped plugin: the client folder you open IS the
+workspace, and everything it needs is inside that folder or the vault. It runs
+in both hosts; the only difference is how Composio is connected.
+
+| | Claude Code (CLI / desktop Code tab) | Cowork |
+|---|---|---|
+| Install plugin | `/plugin marketplace add seksheyb/socialMediaManagerClaude` then `/plugin install content-intel@sekshey-content-intel` | Add this repo as a plugin marketplace in Cowork's plugin manager and install `content-intel` |
+| Composio | shipped `.mcp.json` server; authenticate once with `/mcp` | add **Composio** as a claude.ai connector (Settings → Connectors); tools then appear with a connector prefix, which `ci-doctor` detects |
+| Workspace | open the client folder in the terminal | pick the client folder as the Cowork project folder |
+| Permissions | `.claude/settings.json` written by `/ci-init` | Cowork's own folder permissions; grant access to the client folder AND the vault folder `~/Obsidian/<Client>` |
+| Scheduling | `/ci-schedule` prints prompts for scheduled tasks | same prompts pasted into Cowork scheduled tasks, each with the client folder selected |
+
+Also needed in both: the `wiki-pipeline` plugin (Cowork already has it; Claude
+Code finds the Cowork copy automatically) and `qmd` on the PATH.
+
+**claude.ai Projects (the web chat)** cannot run this plugin: it has no
+filesystem, no plugins and no scheduled tasks. Use it, if at all, only to chat
+over exported reports.
+
 ## Layout
 
 ```

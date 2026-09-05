@@ -25,7 +25,7 @@ Throughout: `<P>` = `${CLAUDE_PLUGIN_ROOT}/scripts`, `<vault>` =
 
 Run `references/guards.md` steps 0–5 verbatim. Gate checked: **analyze**.
 **Skip step 6 (budget): this skill makes zero Composio calls** — if you ever
-find yourself about to call an `mcp__composio__*` tool, that is a bug; stop.
+find yourself about to call an a Composio tool (any tool whose name ends in `COMPOSIO_…`; see `references/composio-conventions.md` §Tool names) tool, that is a bug; stop.
 
 Two ci-analyze-specific rules on top of the shared staleness step:
 

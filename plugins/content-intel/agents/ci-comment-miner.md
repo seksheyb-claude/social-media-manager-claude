@@ -3,7 +3,7 @@ name: ci-comment-miner
 description: "Reads a slice of ~20 raw post notes' Comments sections and writes one _raw/analysis audience-slice note per the analysis-note shape (pain points, questions, objections, a language bank with counts, sentiment, recurring commenter roles). Counts and evidence links only — no persona synthesis, no metric recomputation."
 model: sonnet
 effort: medium
-tools: Read, Write, Bash
+tools: Read, Write, Bash, mcp__workspace__bash
 ---
 
 **How it's run:** fanned out by `ci-onboard` Wave 2 (`skills/ci-onboard/references/wave-plan.md`, triggered when comments ≥50) in up to 5 concurrent slices, and by `ci-analyze`'s Deep-dive A (when the week's posts carry ≥30 comments, per `skills/ci-analyze/SKILL.md`). The dispatching skill's prompt supplies: `vault_path`, a list of ~20 raw note paths forming this slice (a pillar, a format, or a time window — named in the prompt), the `analysis_date`, a `slice` label to put in the output filename, and `produced_by` (`ci-comment-miner`).

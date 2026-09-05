@@ -9,7 +9,7 @@ its first step).
 
 ## The substitution rule
 
-Everywhere this skill (or `ci-raw-worker`) would call an `mcp__composio__*`
+Everywhere this skill (or `ci-raw-worker`) would call an a Composio tool (any tool whose name ends in `COMPOSIO_…`; see `references/composio-conventions.md` §Tool names)
 tool, call this instead:
 
 ```
@@ -35,12 +35,12 @@ step 3 refuses otherwise).
 
 ## Zero-call guarantee
 
-A dry run must produce **zero** `mcp__composio__*` invocations — this is
+A dry run must produce **zero** a Composio tool (any tool whose name ends in `COMPOSIO_…`; see `references/composio-conventions.md` §Tool names) invocations — this is
 exactly what `tests/run_dryrun.sh` asserts. Every fetch path in this skill's
 procedure (discovery, insights, comments, transcription, account snapshot)
 must route through the substitution rule above when `dry_run` is true; there
 is no partial dry-run. If you find yourself about to call
-`mcp__composio__*` directly, that is a bug in the skill, not an exception to
+a Composio tool (any tool whose name ends in `COMPOSIO_…`; see `references/composio-conventions.md` §Tool names) directly, that is a bug in the skill, not an exception to
 carve out.
 
 ## Budget interaction

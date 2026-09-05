@@ -170,7 +170,7 @@ chunks the pending manifest into groups of 6, dispatches ≤4 concurrent
 
 See `${CLAUDE_PLUGIN_ROOT}/skills/ci-ingest/references/dry-run.md` — every
 Composio call becomes a `dryrun_fixture.py` call; zero
-`mcp__composio__*` invocations for the whole run.
+a Composio tool (any tool whose name ends in `COMPOSIO_…`; see `references/composio-conventions.md` §Tool names) invocations for the whole run.
 
 ## Output format
 
