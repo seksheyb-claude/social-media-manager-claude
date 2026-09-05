@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Read({{vault_path}}/**)",
+      "Write({{vault_path}}/_raw/**)",
+      "Write({{vault_path}}/_analytics/**)",
+      "Write({{vault_path}}/_state/client.json)",
+      "Write({{vault_path}}/_state/capabilities.json)",
+      "Write({{vault_path}}/CAPABILITIES.md)",
+      "Edit({{vault_path}}/hot.md)",
+      "Bash(python3 {{plugin_root}}/scripts/*)",
+      "Bash(python3 {{wiki_pipeline_root}}/scripts/*)",
+      "Bash(qmd *)",
+      "mcp__composio__*"
+    ],
+    "deny": [
+      "mcp__composio__*publish*",
+      "mcp__composio__*send*",
+      "mcp__composio__*delete*"
+    ]
+  }
+}

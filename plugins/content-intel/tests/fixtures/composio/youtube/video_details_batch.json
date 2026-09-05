@@ -1,0 +1,55 @@
+{
+  "kind": "youtube#videoListResponse",
+  "etag": "etag_video_details_batch",
+  "pageInfo": {"totalResults": 4, "resultsPerPage": 4},
+  "items": [
+    {
+      "kind": "youtube#video",
+      "id": "yt_video_001",
+      "snippet": {
+        "title": "Why discipline beats motivation (full breakdown)",
+        "publishedAt": "2026-08-29T16:00:00Z",
+        "tags": ["discipline", "motivation", "mindset"],
+        "categoryId": "22"
+      },
+      "contentDetails": {"duration": "PT12M34S", "definition": "hd", "caption": "true"},
+      "statistics": {"viewCount": "58230", "likeCount": "3120", "commentCount": "214", "favoriteCount": "0"}
+    },
+    {
+      "kind": "youtube#video",
+      "id": "yt_video_002",
+      "snippet": {
+        "title": "I tried the 5am routine for 30 days",
+        "publishedAt": "2026-08-22T16:00:00Z",
+        "tags": ["morning routine", "productivity"],
+        "categoryId": "22"
+      },
+      "contentDetails": {"duration": "PT18M02S", "definition": "hd", "caption": "true"},
+      "statistics": {"viewCount": "94110", "likeCount": "5480", "commentCount": "402", "favoriteCount": "0"}
+    },
+    {
+      "kind": "youtube#video",
+      "id": "yt_video_003",
+      "snippet": {
+        "title": "Q&A: your questions about starting over",
+        "publishedAt": "2026-08-15T16:00:00Z",
+        "tags": ["q&a", "mindset"],
+        "categoryId": "22"
+      },
+      "contentDetails": {"duration": "PT24M50S", "definition": "hd", "caption": "false"},
+      "statistics": {"viewCount": "21870", "likeCount": "980", "commentCount": "88", "favoriteCount": "0"}
+    },
+    {
+      "kind": "youtube#video",
+      "id": "yt_video_004",
+      "snippet": {
+        "title": "Quick tip: the 2-minute journaling habit",
+        "publishedAt": "2026-08-08T16:00:00Z",
+        "tags": ["journaling", "shorts"],
+        "categoryId": "22"
+      },
+      "contentDetails": {"duration": "PT0M52S", "definition": "hd", "caption": "false"},
+      "statistics": {"viewCount": "182300", "likeCount": "11200", "commentCount": "340", "favoriteCount": "0"}
+    }
+  ]
+}

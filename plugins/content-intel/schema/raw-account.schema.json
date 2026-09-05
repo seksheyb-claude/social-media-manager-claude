@@ -1,0 +1,167 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://content-intel.local/schemas/raw-account.schema.json",
+  "title": "Raw Account Snapshot Note",
+  "description": "Frontmatter schema for a raw account snapshot note (weekly or per-ingest) produced by ci-ingest",
+  "type": "object",
+  "required": [
+    "snapshot_id",
+    "platform",
+    "account_handle",
+    "snapshot_date",
+    "ci_schema_version"
+  ],
+  "properties": {
+    "ci_schema_version": {
+      "type": "integer",
+      "const": 1,
+      "description": "Schema version for backwards compatibility"
+    },
+    "snapshot_id": {
+      "type": ["string", "null"],
+      "description": "Unique identifier for this snapshot: <YYYY-MM-DD>-<platform>"
+    },
+    "platform": {
+      "type": ["string", "null"],
+      "enum": ["instagram", "youtube", null],
+      "description": "Platform being snapshotted"
+    },
+    "account_handle": {
+      "type": ["string", "null"],
+      "description": "Platform handle (Instagram handle or YouTube channel handle)"
+    },
+    "account_id": {
+      "type": ["string", "null"],
+      "description": "Platform-specific account ID"
+    },
+    "snapshot_date": {
+      "type": ["string", "null"],
+      "format": "date",
+      "description": "Date of this snapshot (ISO 8601 date)"
+    },
+    "period_days": {
+      "type": ["integer", "null"],
+      "minimum": 1,
+      "description": "Number of days this snapshot covers (typically 7)"
+    },
+    "followers": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "Total follower count at snapshot time"
+    },
+    "net_follows": {
+      "type": ["integer", "null"],
+      "description": "Net follower change in period (can be negative)"
+    },
+    "reach": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "Total reach (unique accounts touched)"
+    },
+    "views": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "Total views across all content"
+    },
+    "accounts_engaged": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "Unique accounts that engaged"
+    },
+    "total_interactions": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "Total interactions (likes, comments, saves, shares, follows)"
+    },
+    "profile_links_taps": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "Clicks on profile link (or YouTube subscription button)"
+    },
+    "online_peak_hours": {
+      "type": ["array", "null"],
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 23
+      },
+      "description": "Hours of day when followers are most active (0-23)"
+    },
+    "online_peak_days": {
+      "type": ["array", "null"],
+      "items": {
+        "type": "string",
+        "enum": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+      },
+      "description": "Days of week when followers are most active"
+    },
+    "video_count": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "Total number of videos on account"
+    },
+    "demographics_ok": {
+      "type": ["boolean", "null"],
+      "description": "Whether demographics data is available (requires 100+ followers)"
+    },
+    "top_countries": {
+      "type": ["array", "null"],
+      "items": {
+        "type": "string"
+      },
+      "description": "Top 5 countries by follower count (name strings only, ranked)"
+    },
+    "top_cities": {
+      "type": ["array", "null"],
+      "items": {
+        "type": "string"
+      },
+      "description": "Top 5 cities by follower count (name strings only, ranked)"
+    },
+    "age_buckets": {
+      "type": ["object", "null"],
+      "additionalProperties": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "description": "Age distribution of followers (e.g., '18-24': 0.25)"
+    },
+    "gender_split": {
+      "type": ["object", "null"],
+      "properties": {
+        "M": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "F": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "description": "Gender split of followers (M/F as proportions)"
+    },
+    "engaged_rate": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Engaged followers as % of total followers"
+    },
+    "follower_growth_rate": {
+      "type": ["number", "null"],
+      "description": "Net followers gained as % of starting followers in period"
+    },
+    "ingested_at": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "ISO 8601 timestamp when this snapshot was ingested"
+    },
+    "ingest_run_id": {
+      "type": ["string", "null"],
+      "description": "Unique ID of the ingest run that created this snapshot"
+    }
+  },
+  "additionalProperties": false
+}

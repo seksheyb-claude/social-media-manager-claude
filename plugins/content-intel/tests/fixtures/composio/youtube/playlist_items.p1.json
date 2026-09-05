@@ -1,0 +1,52 @@
+{
+  "kind": "youtube#playlistItemListResponse",
+  "etag": "etag_playlist_p1",
+  "nextPageToken": "CAUQAA",
+  "pageInfo": {"totalResults": 84, "resultsPerPage": 4},
+  "items": [
+    {
+      "kind": "youtube#playlistItem",
+      "id": "UEwxMjM0NTY3ODkwLnZpZGVvMDAx",
+      "contentDetails": {"videoId": "yt_video_001", "videoPublishedAt": "2026-08-29T16:00:00Z"},
+      "snippet": {
+        "title": "Why discipline beats motivation (full breakdown)",
+        "description": "In this video I break down the difference between discipline and motivation...",
+        "publishedAt": "2026-08-29T16:00:00Z",
+        "thumbnails": {"high": {"url": "https://i.ytimg.com/vi/yt_video_001/hqdefault.jpg"}}
+      }
+    },
+    {
+      "kind": "youtube#playlistItem",
+      "id": "UEwxMjM0NTY3ODkwLnZpZGVvMDAy",
+      "contentDetails": {"videoId": "yt_video_002", "videoPublishedAt": "2026-08-22T16:00:00Z"},
+      "snippet": {
+        "title": "I tried the 5am routine for 30 days",
+        "description": "Everyone says wake up early to change your life, so I tested it...",
+        "publishedAt": "2026-08-22T16:00:00Z",
+        "thumbnails": {"high": {"url": "https://i.ytimg.com/vi/yt_video_002/hqdefault.jpg"}}
+      }
+    },
+    {
+      "kind": "youtube#playlistItem",
+      "id": "UEwxMjM0NTY3ODkwLnZpZGVvMDAz",
+      "contentDetails": {"videoId": "yt_video_003", "videoPublishedAt": "2026-08-15T16:00:00Z"},
+      "snippet": {
+        "title": "Q&A: your questions about starting over",
+        "description": "Answering the most common questions from the community this month...",
+        "publishedAt": "2026-08-15T16:00:00Z",
+        "thumbnails": {"high": {"url": "https://i.ytimg.com/vi/yt_video_003/hqdefault.jpg"}}
+      }
+    },
+    {
+      "kind": "youtube#playlistItem",
+      "id": "UEwxMjM0NTY3ODkwLnZpZGVvMDA0",
+      "contentDetails": {"videoId": "yt_video_004", "videoPublishedAt": "2026-08-08T16:00:00Z"},
+      "snippet": {
+        "title": "Quick tip: the 2-minute journaling habit",
+        "description": "A short you can start today...",
+        "publishedAt": "2026-08-08T16:00:00Z",
+        "thumbnails": {"high": {"url": "https://i.ytimg.com/vi/yt_video_004/hqdefault.jpg"}}
+      }
+    }
+  ]
+}

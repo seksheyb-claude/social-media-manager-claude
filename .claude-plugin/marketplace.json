@@ -1,0 +1,37 @@
+{
+  "name": "sekshey-content-intel",
+  "owner": {
+    "name": "Sekshey",
+    "url": "https://github.com/seksheyb"
+  },
+  "metadata": {
+    "description": "content-intel: a generic, multi-client AI social-media strategist for Claude Code. Ingests Instagram and YouTube via Composio into a wiki-pipeline Obsidian vault, computes what works, and answers strategy questions through qmd.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "content-intel",
+      "source": "./plugins/content-intel",
+      "description": "Per-client social content intelligence: /ci-init, /ci-doctor, /ci-ingest, /ci-onboard, /ci-analyze, /ci-calendar, /ci-ask, /ci-status, /ci-schedule. Produces wiki-pipeline raw notes and analysis; never writes the governed vault itself.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Sekshey",
+        "url": "https://github.com/seksheyb"
+      },
+      "license": "MIT",
+      "category": "productivity",
+      "keywords": [
+        "instagram",
+        "youtube",
+        "social-media",
+        "content-strategy",
+        "obsidian",
+        "composio",
+        "wiki-pipeline",
+        "qmd"
+      ],
+      "homepage": "https://github.com/seksheyb/socialMediaManagerClaude",
+      "repository": "https://github.com/seksheyb/socialMediaManagerClaude"
+    }
+  ]
+}

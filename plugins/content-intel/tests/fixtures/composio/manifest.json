@@ -1,0 +1,82 @@
+[
+  {
+    "tool": "INSTAGRAM_GET_IG_USER_MEDIA",
+    "match": {"cursor": "429"},
+    "file": "instagram/error_429.json"
+  },
+  {
+    "tool": "INSTAGRAM_GET_IG_USER_MEDIA",
+    "match": {},
+    "file": "instagram/get_ig_user_media.p1.json"
+  },
+  {
+    "tool": "INSTAGRAM_GET_IG_MEDIA_INSIGHTS",
+    "match": {"media_id": "reel"},
+    "file": "instagram/get_ig_media_insights.reel.json"
+  },
+  {
+    "tool": "INSTAGRAM_GET_IG_MEDIA_INSIGHTS",
+    "match": {"media_id": "unsupported"},
+    "file": "instagram/get_ig_media_insights.unsupported.json"
+  },
+  {
+    "tool": "INSTAGRAM_GET_IG_MEDIA_INSIGHTS",
+    "match": {"media_id": "feed"},
+    "file": "instagram/get_ig_media_insights.feed.json"
+  },
+  {
+    "tool": "INSTAGRAM_GET_IG_MEDIA_COMMENTS",
+    "match": {},
+    "file": "instagram/get_ig_media_comments.json"
+  },
+  {
+    "tool": "INSTAGRAM_GET_USER_INSIGHTS",
+    "match": {},
+    "file": "instagram/get_user_insights.json"
+  },
+  {
+    "tool": "YOUTUBE_LIST_PLAYLIST_ITEMS",
+    "match": {},
+    "file": "youtube/playlist_items.p1.json"
+  },
+  {
+    "tool": "YOUTUBE_LIST_VIDEOS",
+    "match": {},
+    "file": "youtube/video_details_batch.json"
+  },
+  {
+    "tool": "YOUTUBE_GET_CHANNEL_STATISTICS",
+    "match": {},
+    "file": "youtube/channel_statistics.json"
+  },
+  {
+    "tool": "YOUTUBE_LIST_CAPTIONS",
+    "match": {},
+    "file": "youtube/list_captions.json"
+  },
+  {
+    "tool": "YOUTUBE_DOWNLOAD_CAPTION",
+    "match": {"caption_id": "403"},
+    "file": "youtube/caption_download_403.json"
+  },
+  {
+    "tool": "YOUTUBE_DOWNLOAD_CAPTION",
+    "match": {},
+    "file": "youtube/caption_track.vtt"
+  },
+  {
+    "tool": "YOUTUBE_LIST_COMMENT_THREADS",
+    "match": {},
+    "file": "youtube/comment_threads.json"
+  },
+  {
+    "tool": "DEEPGRAM_TRANSCRIBE_AUDIO",
+    "match": {"url": "badurl"},
+    "file": "deepgram/transcribe.badurl.json"
+  },
+  {
+    "tool": "DEEPGRAM_TRANSCRIBE_AUDIO",
+    "match": {},
+    "file": "deepgram/transcribe.ok.json"
+  }
+]

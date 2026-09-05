@@ -1,0 +1,13 @@
+{
+  "error": {
+    "code": 403,
+    "message": "The permissions associated with the request are not sufficient to download this caption track. The video owner has not authorized this application, or the track requires the request to be made by the video's owner.",
+    "errors": [
+      {
+        "domain": "youtube.caption",
+        "reason": "forbidden",
+        "message": "The permissions associated with the request are not sufficient to download this caption track."
+      }
+    ]
+  }
+}

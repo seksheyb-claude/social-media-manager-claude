@@ -1,0 +1,339 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://content-intel.local/schemas/capabilities.schema.json",
+  "title": "Capabilities State",
+  "description": "Verification status of platform integrations and operational gates (from _state/capabilities.json)",
+  "type": "object",
+  "required": [
+    "verified_at",
+    "gates"
+  ],
+  "properties": {
+    "verified_at": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "ISO 8601 timestamp of last capabilities verification (ci-doctor run)"
+    },
+    "composio": {
+      "type": ["object", "null"],
+      "description": "Composio MCP integration status",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["ok", "degraded", "blocked", "not_verified"],
+          "description": "Overall Composio connection status"
+        },
+        "tool_slugs": {
+          "type": "object",
+          "description": "Flat map of content-intel-internal tool key (e.g. 'ig_user_media', 'yt_captions_list', 'deepgram_transcribe') to the actual pinned Composio slug string discovered by ci-doctor. See references/composio-conventions.md's \"Slug pinning\" example for the full key list.",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "connected_account_ids": {
+          "type": "object",
+          "description": "Connected account/channel id per platform, keyed by platform name",
+          "properties": {
+            "instagram": {
+              "type": ["string", "null"],
+              "description": "Connected Instagram account ID"
+            },
+            "youtube": {
+              "type": ["string", "null"],
+              "description": "Connected YouTube channel ID"
+            },
+            "deepgram": {
+              "type": ["string", "null"],
+              "description": "Deepgram connected account ID (if applicable)"
+            }
+          }
+        }
+      }
+    },
+    "instagram": {
+      "type": ["object", "null"],
+      "description": "Instagram API capabilities and data availability",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["ok", "degraded", "blocked", "not_verified"],
+          "description": "Overall Instagram capability status"
+        },
+        "account_id": {
+          "type": ["string", "null"],
+          "description": "Verified Instagram account ID"
+        },
+        "handle": {
+          "type": ["string", "null"],
+          "description": "Verified Instagram handle"
+        },
+        "media_list_ok": {
+          "type": ["boolean", "null"],
+          "description": "Can list media successfully"
+        },
+        "media_insights_ok": {
+          "type": ["boolean", "null"],
+          "description": "Can fetch media insights (views, engagement)"
+        },
+        "user_insights_ok": {
+          "type": ["boolean", "null"],
+          "description": "Can fetch user/account insights"
+        },
+        "comments_ok": {
+          "type": ["boolean", "null"],
+          "description": "Can fetch comments"
+        },
+        "stories_ok": {
+          "type": ["boolean", "null"],
+          "description": "Can fetch story metrics"
+        },
+        "publish_ok": {
+          "type": ["boolean", "null"],
+          "description": "Can publish content (tool available, may require public URL)"
+        },
+        "dms_ok": {
+          "type": ["boolean", "null"],
+          "description": "Can access direct messages"
+        },
+        "media_url_format": {
+          "type": ["string", "null"],
+          "enum": ["mp4", "jpg", "other", null],
+          "description": "Format of media_url from API (for Reel downloads)"
+        },
+        "tested_with_media_id": {
+          "type": ["string", "null"],
+          "description": "Media ID used for testing (for reference)"
+        },
+        "last_check_at": {
+          "type": ["string", "null"],
+          "format": "date-time"
+        }
+      }
+    },
+    "youtube": {
+      "type": ["object", "null"],
+      "description": "YouTube API capabilities and data availability",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["ok", "degraded", "blocked", "not_verified"],
+          "description": "Overall YouTube capability status"
+        },
+        "channel_id": {
+          "type": ["string", "null"],
+          "description": "Verified YouTube channel ID"
+        },
+        "handle": {
+          "type": ["string", "null"],
+          "description": "YouTube channel handle"
+        },
+        "channel_stats_ok": {
+          "type": ["boolean", "null"],
+          "description": "Can fetch channel statistics"
+        },
+        "uploads_playlist_ok": {
+          "type": ["boolean", "null"],
+          "description": "Can list uploaded videos"
+        },
+        "video_details_ok": {
+          "type": ["boolean", "null"],
+          "description": "Can fetch video details (title, duration, etc.)"
+        },
+        "captions_list_ok": {
+          "type": ["boolean", "null"],
+          "description": "Can list available captions"
+        },
+        "captions_download_ok": {
+          "type": ["boolean", "null"],
+          "description": "Can download caption files"
+        },
+        "comment_threads_ok": {
+          "type": ["boolean", "null"],
+          "description": "Can fetch top-level comments"
+        },
+        "analytics_api_available": {
+          "type": ["boolean", "null"],
+          "description": "YouTube Analytics API is accessible"
+        },
+        "manual_analytics_needed": {
+          "type": ["boolean", "null"],
+          "description": "Manual entry needed for analytics (Analytics API blocked)"
+        },
+        "tested_with_video_id": {
+          "type": ["string", "null"],
+          "description": "Video ID used for testing (for reference)"
+        },
+        "last_check_at": {
+          "type": ["string", "null"],
+          "format": "date-time"
+        }
+      }
+    },
+    "transcription": {
+      "type": ["object", "null"],
+      "description": "Transcription service capabilities",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["ok", "degraded", "blocked", "not_verified"],
+          "description": "Overall transcription capability status"
+        },
+        "deepgram": {
+          "type": ["object", "null"],
+          "description": "Deepgram transcription service",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": ["ok", "degraded", "blocked", "not_verified"],
+              "description": "Deepgram API status"
+            },
+            "can_transcribe": {
+              "type": ["boolean", "null"],
+              "description": "Successfully transcribed test audio"
+            },
+            "account_balance": {
+              "type": ["number", "null"],
+              "minimum": 0,
+              "description": "Remaining balance/quota (user-reported or queried)"
+            },
+            "balance_currency": {
+              "type": ["string", "null"],
+              "description": "Currency or unit of balance"
+            },
+            "last_check_at": {
+              "type": ["string", "null"],
+              "format": "date-time"
+            }
+          }
+        }
+      }
+    },
+    "vault": {
+      "type": ["object", "null"],
+      "description": "Wiki-pipeline vault integration status",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["ok", "degraded", "blocked", "not_verified"],
+          "description": "Overall vault status"
+        },
+        "vault_path": {
+          "type": ["string", "null"],
+          "description": "Path to the wiki-pipeline vault"
+        },
+        "vault_initialized": {
+          "type": ["boolean", "null"],
+          "description": "Vault structure is initialized"
+        },
+        "contract_valid": {
+          "type": ["boolean", "null"],
+          "description": "Vault contract.json loads without error"
+        },
+        "contract_version": {
+          "type": ["string", "null"],
+          "description": "Version of the contract schema"
+        },
+        "qmd_collection": {
+          "type": ["string", "null"],
+          "description": "QMD collection name for this vault"
+        },
+        "qmd_available": {
+          "type": ["boolean", "null"],
+          "description": "QMD MCP is installed and accessible"
+        },
+        "last_check_at": {
+          "type": ["string", "null"],
+          "format": "date-time"
+        }
+      }
+    },
+    "gates": {
+      "type": "object",
+      "description": "Operational gates: which tasks are available",
+      "required": [
+        "ingest",
+        "onboard",
+        "analyze",
+        "transcription",
+        "publish",
+        "inbox"
+      ],
+      "properties": {
+        "ingest": {
+          "type": "string",
+          "enum": ["ok", "degraded", "blocked", "not_verified"],
+          "description": "Can run /ci-ingest (IG user media + YT uploads)"
+        },
+        "onboard": {
+          "type": "string",
+          "enum": ["ok", "degraded", "blocked", "not_verified"],
+          "description": "Can run /ci-onboard (baseline + pillars + hooks + tones)"
+        },
+        "analyze": {
+          "type": "string",
+          "enum": ["ok", "degraded", "blocked", "not_verified"],
+          "description": "Can run /ci-analyze (weekly stats + insights)"
+        },
+        "transcription": {
+          "type": "string",
+          "enum": ["ok", "degraded", "blocked", "not_verified"],
+          "description": "Can fetch transcriptions (YT captions or Deepgram)"
+        },
+        "publish": {
+          "type": "string",
+          "enum": ["ok", "degraded", "blocked", "not_verified"],
+          "description": "Can publish to platforms (Phase 2; tool schema recorded)"
+        },
+        "inbox": {
+          "type": "string",
+          "enum": ["ok", "degraded", "blocked", "not_verified"],
+          "description": "Can access DMs/conversations (Phase 2; optional)"
+        }
+      }
+    },
+    "user_reported": {
+      "type": ["object", "null"],
+      "description": "Information reported by the user during ci-doctor",
+      "properties": {
+        "deepgram_balance": {
+          "type": ["number", "null"],
+          "description": "User-reported Deepgram account balance"
+        },
+        "deepgram_balance_unit": {
+          "type": ["string", "null"],
+          "description": "Unit of Deepgram balance (e.g., 'minutes' or 'credits')"
+        },
+        "composio_plan": {
+          "type": ["string", "null"],
+          "description": "User-reported Composio plan level (free, pro, enterprise)"
+        },
+        "transcript_quality": {
+          "type": ["string", "null"],
+          "enum": ["good", "usable", "poor", null],
+          "description": "User judgment of sample transcript quality from Deepgram"
+        }
+      }
+    },
+    "issues": {
+      "type": ["array", "null"],
+      "items": {
+        "type": "object",
+        "properties": {
+          "gate": {
+            "type": "string",
+            "enum": ["ingest", "onboard", "analyze", "transcription", "publish", "inbox", "composio", "instagram", "youtube", "vault"]
+          },
+          "severity": {
+            "type": "string",
+            "enum": ["warning", "error"]
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      },
+      "description": "Issues found during capabilities verification (warnings and errors)"
+    }
+  },
+  "additionalProperties": false
+}

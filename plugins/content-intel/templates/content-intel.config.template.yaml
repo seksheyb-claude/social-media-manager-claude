@@ -1,0 +1,32 @@
+# content-intel workspace config — one per client workspace. Written by /ci-init.
+client_slug: {{slug}}
+client_name: "{{name}}"
+vault_path: "{{vault_path}}"
+timezone: "{{timezone}}"
+wiki_pipeline_root: "{{wiki_pipeline_root}}"
+qmd_collection: {{slug}}
+platforms:
+  instagram:
+    handle: "{{ig_handle}}"
+    ig_user_id: null
+  youtube:
+    handle: "{{yt_handle}}"
+    channel_id: null
+ingest:
+  backfill_posts: 100
+  comments_per_post: 50
+  weekly_limit: 40
+  refresh_slots_h: [24, 168, 720]
+  transcription:
+    ig_reels: deepgram
+    yt: captions
+analyze:
+  weekday: Monday
+  deep_dive_workers: 2
+calendar:
+  days: 14
+  posts_per_week: 4
+budget:
+  composio_monthly_cap: 20000
+  soft_cap_per_run: 1500
+dry_run: false

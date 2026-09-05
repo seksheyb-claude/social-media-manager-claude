@@ -1,0 +1,226 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://content-intel.local/schemas/config.schema.json",
+  "title": "Content-Intel Workspace Config",
+  "description": "Workspace configuration for content-intel plugin (content-intel.config.yaml)",
+  "type": "object",
+  "required": [
+    "client_slug",
+    "client_name",
+    "vault_path",
+    "timezone",
+    "wiki_pipeline_root",
+    "qmd_collection",
+    "platforms",
+    "ingest",
+    "analyze",
+    "calendar",
+    "budget",
+    "dry_run"
+  ],
+  "properties": {
+    "client_slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]+$",
+      "minLength": 1,
+      "maxLength": 50,
+      "description": "Short URL-safe identifier for this client (e.g., 'apoorva-alllove')"
+    },
+    "client_name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "description": "Full name of the client (person or brand)"
+    },
+    "vault_path": {
+      "type": "string",
+      "description": "Absolute or home-relative path to the wiki-pipeline vault (e.g., ~/Obsidian/ClientName)"
+    },
+    "timezone": {
+      "type": "string",
+      "description": "IANA timezone for the client (e.g., 'Asia/Kolkata', 'America/Los_Angeles')"
+    },
+    "wiki_pipeline_root": {
+      "type": "string",
+      "description": "Absolute path to the installed wiki-pipeline plugin root"
+    },
+    "qmd_collection": {
+      "type": "string",
+      "description": "QMD collection name (typically same as client_slug)"
+    },
+    "platforms": {
+      "type": "object",
+      "required": [
+        "instagram",
+        "youtube"
+      ],
+      "properties": {
+        "instagram": {
+          "type": "object",
+          "description": "Instagram account configuration",
+          "properties": {
+            "handle": {
+              "type": ["string", "null"],
+              "minLength": 1,
+              "description": "Instagram username (without @)"
+            },
+            "ig_user_id": {
+              "type": ["string", "null"],
+              "description": "Instagram business account ID (discovered by ci-doctor)"
+            }
+          }
+        },
+        "youtube": {
+          "type": "object",
+          "description": "YouTube account configuration",
+          "properties": {
+            "handle": {
+              "type": ["string", "null"],
+              "minLength": 1,
+              "description": "YouTube channel handle (without @)"
+            },
+            "channel_id": {
+              "type": ["string", "null"],
+              "description": "YouTube channel ID (discovered by ci-doctor)"
+            }
+          }
+        }
+      }
+    },
+    "ingest": {
+      "type": "object",
+      "description": "Ingest configuration",
+      "required": [
+        "backfill_posts",
+        "comments_per_post",
+        "weekly_limit",
+        "refresh_slots_h",
+        "transcription"
+      ],
+      "properties": {
+        "backfill_posts": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 500,
+          "description": "Number of posts to fetch during initial backfill (onboarding)"
+        },
+        "comments_per_post": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "description": "Number of top comments to fetch per post"
+        },
+        "weekly_limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 200,
+          "description": "Maximum new posts to ingest per weekly full run"
+        },
+        "refresh_slots_h": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 730
+          },
+          "minItems": 1,
+          "description": "Hours after publication to refresh metrics (e.g., [24, 168, 720] = 24h, 7d, 30d)"
+        },
+        "transcription": {
+          "type": "object",
+          "description": "Transcription source configuration",
+          "properties": {
+            "ig_reels": {
+              "type": "string",
+              "enum": ["deepgram", "none"],
+              "description": "Source for Instagram Reel transcriptions"
+            },
+            "yt": {
+              "type": "string",
+              "enum": ["captions", "none"],
+              "description": "Source for YouTube video transcriptions (API captions only in Phase 1)"
+            }
+          }
+        }
+      }
+    },
+    "analyze": {
+      "type": "object",
+      "description": "Analysis configuration",
+      "required": [
+        "weekday",
+        "deep_dive_workers"
+      ],
+      "properties": {
+        "weekday": {
+          "type": "string",
+          "enum": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+            "Sunday"
+          ],
+          "description": "Day of week to run weekly analysis"
+        },
+        "deep_dive_workers": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5,
+          "description": "Number of parallel deep-dive agents for comment/transcript analysis"
+        }
+      }
+    },
+    "calendar": {
+      "type": "object",
+      "description": "Calendar brief generation configuration",
+      "required": [
+        "days",
+        "posts_per_week"
+      ],
+      "properties": {
+        "days": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 365,
+          "description": "Number of days ahead to generate calendar briefs for"
+        },
+        "posts_per_week": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 30,
+          "description": "Expected posting frequency (for calendar slot allocation)"
+        }
+      }
+    },
+    "budget": {
+      "type": "object",
+      "description": "Composio API budget configuration",
+      "required": [
+        "composio_monthly_cap",
+        "soft_cap_per_run"
+      ],
+      "properties": {
+        "composio_monthly_cap": {
+          "type": "integer",
+          "minimum": 1000,
+          "maximum": 100000,
+          "description": "Monthly call budget for Composio (free tier ≈ 20000)"
+        },
+        "soft_cap_per_run": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 10000,
+          "description": "Maximum calls allowed per single ingest/analyze run (soft limit, stops at 90%)"
+        }
+      }
+    },
+    "dry_run": {
+      "type": "boolean",
+      "description": "If true, commands that call Composio will skip API calls and use fixtures instead"
+    }
+  },
+  "additionalProperties": false
+}

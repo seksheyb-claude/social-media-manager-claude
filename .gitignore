@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.DS_Store
+.idea/
+plugins/content-intel/tests/scratch-vault/
+plugins/content-intel/tests/scratch-workspace/
+.pytest_cache/
+plugins/content-intel/tests/scratch-*/
+.pytest_cache/

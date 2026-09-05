@@ -1,0 +1,59 @@
+{
+  "kind": "youtube#commentThreadListResponse",
+  "etag": "etag_comment_threads",
+  "nextPageToken": "QURTSl9BSQ",
+  "pageInfo": {"totalResults": 20, "resultsPerPage": 20},
+  "items": [
+    {
+      "kind": "youtube#commentThread",
+      "id": "thread_001",
+      "snippet": {
+        "videoId": "yt_video_001",
+        "topLevelComment": {
+          "id": "comment_001",
+          "snippet": {
+            "authorDisplayName": "@growthwithmeera",
+            "textOriginal": "This is the video I needed today, thank you for breaking it down so clearly",
+            "likeCount": 62,
+            "publishedAt": "2026-08-29T18:20:00Z"
+          }
+        },
+        "totalReplyCount": 1
+      }
+    },
+    {
+      "kind": "youtube#commentThread",
+      "id": "thread_002",
+      "snippet": {
+        "videoId": "yt_video_001",
+        "topLevelComment": {
+          "id": "comment_002",
+          "snippet": {
+            "authorDisplayName": "@arjun.codes",
+            "textOriginal": "Do you have a template for the environment design part?",
+            "likeCount": 14,
+            "publishedAt": "2026-08-29T19:05:00Z"
+          }
+        },
+        "totalReplyCount": 0
+      }
+    },
+    {
+      "kind": "youtube#commentThread",
+      "id": "thread_003",
+      "snippet": {
+        "videoId": "yt_video_001",
+        "topLevelComment": {
+          "id": "comment_003",
+          "snippet": {
+            "authorDisplayName": "The Client Channel",
+            "textOriginal": "Thanks for watching everyone — dropping the template link in the pinned comment!",
+            "likeCount": 40,
+            "publishedAt": "2026-08-29T20:00:00Z"
+          }
+        },
+        "totalReplyCount": 0
+      }
+    }
+  ]
+}

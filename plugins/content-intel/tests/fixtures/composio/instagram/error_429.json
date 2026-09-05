@@ -1,0 +1,10 @@
+{
+  "error": {
+    "message": "(#4) Application request limit reached",
+    "type": "OAuthException",
+    "code": 4,
+    "fbtrace_id": "XyZaBcDeFgHiJkLmNoPqRsT"
+  },
+  "status_code": 429,
+  "headers": {"retry-after": "900"}
+}

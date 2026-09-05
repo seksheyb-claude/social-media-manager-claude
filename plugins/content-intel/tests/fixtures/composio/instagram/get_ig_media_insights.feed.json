@@ -1,0 +1,13 @@
+{
+  "data": [
+    {"name": "views", "period": "lifetime", "values": [{"value": 21044}], "title": "Views", "id": "17900000000000004/insights/views/lifetime"},
+    {"name": "reach", "period": "lifetime", "values": [{"value": 18902}], "title": "Reach", "id": "17900000000000004/insights/reach/lifetime"},
+    {"name": "likes", "period": "lifetime", "values": [{"value": 1583}], "title": "Likes", "id": "17900000000000004/insights/likes/lifetime"},
+    {"name": "comments", "period": "lifetime", "values": [{"value": 94}], "title": "Comments", "id": "17900000000000004/insights/comments/lifetime"},
+    {"name": "saved", "period": "lifetime", "values": [{"value": 401}], "title": "Saved", "id": "17900000000000004/insights/saved/lifetime"},
+    {"name": "shares", "period": "lifetime", "values": [{"value": 122}], "title": "Shares", "id": "17900000000000004/insights/shares/lifetime"},
+    {"name": "total_interactions", "period": "lifetime", "values": [{"value": 2200}], "title": "Total interactions", "id": "17900000000000004/insights/total_interactions/lifetime"},
+    {"name": "profile_visits", "period": "lifetime", "values": [{"value": 318}], "title": "Profile visits", "id": "17900000000000004/insights/profile_visits/lifetime"},
+    {"name": "follows", "period": "lifetime", "values": [{"value": 47}], "title": "Follows", "id": "17900000000000004/insights/follows/lifetime"}
+  ]
+}

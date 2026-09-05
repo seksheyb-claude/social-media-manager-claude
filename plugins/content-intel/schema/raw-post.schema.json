@@ -1,0 +1,606 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://content-intel.local/schemas/raw-post.schema.json",
+  "title": "Raw Post Note",
+  "description": "Frontmatter schema for a raw Instagram or YouTube post note produced by ci-ingest",
+  "type": "object",
+  "required": [
+    "content_id",
+    "platform",
+    "format",
+    "published",
+    "ci_schema_version",
+    "source_path",
+    "file_name",
+    "extracted_at"
+  ],
+  "properties": {
+    "ci_schema_version": {
+      "type": "integer",
+      "const": 1,
+      "description": "Schema version for backwards compatibility"
+    },
+    "source_path": {
+      "type": "string",
+      "description": "Vault-relative path to the raw note file"
+    },
+    "file_name": {
+      "type": "string",
+      "description": "Basename of the raw note file"
+    },
+    "extracted_at": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "ISO 8601 timestamp when this note was extracted"
+    },
+    "content_id": {
+      "type": ["string", "null"],
+      "description": "Unique identifier: ig-<media_id> or yt-<video_id>"
+    },
+    "owner": {
+      "type": ["string", "null"],
+      "description": "Owner of the account (usually client name)"
+    },
+    "account_handle": {
+      "type": ["string", "null"],
+      "description": "Instagram handle or YouTube channel handle"
+    },
+    "account_id": {
+      "type": ["string", "null"],
+      "description": "Platform account ID"
+    },
+    "platform": {
+      "type": ["string", "null"],
+      "enum": ["instagram", "youtube", null],
+      "description": "Source platform"
+    },
+    "format": {
+      "type": ["string", "null"],
+      "enum": ["reel", "image", "carousel", "story", "video", "short", null],
+      "description": "Content format type"
+    },
+    "format_class": {
+      "type": ["string", "null"],
+      "enum": ["short_video", "long_video", "static", "ephemeral", null],
+      "description": "Normalized format class"
+    },
+    "format_inferred": {
+      "type": ["boolean", "null"],
+      "description": "Whether format was inferred vs explicitly provided"
+    },
+    "title": {
+      "type": ["string", "null"],
+      "description": "Post title or caption headline"
+    },
+    "permalink": {
+      "type": ["string", "null"],
+      "description": "Direct URL to the post (may be ephemeral)"
+    },
+    "media_url": {
+      "type": ["string", "null"],
+      "description": "Direct URL to media asset (temporary for IG)"
+    },
+    "thumbnail_url": {
+      "type": ["string", "null"],
+      "description": "URL to thumbnail image"
+    },
+    "published": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "ISO 8601 publication timestamp"
+    },
+    "published_dow": {
+      "type": ["string", "null"],
+      "enum": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday", null],
+      "description": "Day of week published (computed, client timezone)"
+    },
+    "published_hour_local": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "maximum": 23,
+      "description": "Hour of day published (0-23, client timezone)"
+    },
+    "expires_at": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "Expiration time for ephemeral content (stories)"
+    },
+    "duration_sec": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "description": "Duration in seconds for video content"
+    },
+    "carousel_slides": {
+      "type": ["integer", "null"],
+      "minimum": 1,
+      "description": "Number of slides for carousel format"
+    },
+    "brief_id": {
+      "type": ["string", "null"],
+      "description": "Link to the calendar brief that inspired this content"
+    },
+    "ingested_at": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "ISO 8601 timestamp when this note was first ingested"
+    },
+    "ingest_run_id": {
+      "type": ["string", "null"],
+      "description": "Unique ID of the ingest run that created this note"
+    },
+    "ingest_status": {
+      "type": ["string", "null"],
+      "enum": ["ok", "partial", "deferred", null],
+      "description": "Ingest completion status"
+    },
+    "ingest_errors": {
+      "type": ["array", "null"],
+      "items": {
+        "type": "string"
+      },
+      "description": "List of errors encountered during ingest (partial status)"
+    },
+    "pillar": {
+      "type": ["string", "null"],
+      "description": "Confirmed pillar category (identity)"
+    },
+    "hook_type": {
+      "type": ["string", "null"],
+      "enum": ["question", "contrarian", "bold_claim", "story_open", "how_to", "listicle", "curiosity_gap", "pain_point", "social_proof", "direct_address", "demonstration", "humor", "news_trend", "other", null],
+      "description": "Confirmed hook type"
+    },
+    "hook_type_confidence": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Confidence score for hook_type inference (0-1)"
+    },
+    "tone": {
+      "type": ["string", "null"],
+      "enum": ["playful", "direct", "educational", "storytelling", "inspirational", "provocative", "conversational", "authoritative", null],
+      "description": "Confirmed tone category"
+    },
+    "tone_confidence": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Confidence score for tone inference (0-1)"
+    },
+    "attribution": {
+      "type": ["string", "null"],
+      "enum": ["inferred", "confirmed", null],
+      "description": "Whether pillar/hook/tone attribution is inferred or user-confirmed"
+    },
+    "attribution_confirmed_at": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "Timestamp when attribution was confirmed by user"
+    },
+    "inferred_pillar": {
+      "type": ["string", "null"],
+      "description": "Frozen initial pillar inference (if later changed)"
+    },
+    "inferred_hook_type": {
+      "type": ["string", "null"],
+      "description": "Frozen initial hook_type inference (if later changed)"
+    },
+    "inferred_tone": {
+      "type": ["string", "null"],
+      "description": "Frozen initial tone inference (if later changed)"
+    },
+    "topics": {
+      "type": ["array", "null"],
+      "items": {
+        "type": "string"
+      },
+      "description": "Extracted topic tags"
+    },
+    "hook_line": {
+      "type": ["string", "null"],
+      "description": "The opening line/headline that executes the hook"
+    },
+    "hook_line_source": {
+      "type": ["string", "null"],
+      "enum": ["transcript", "caption", "title", "none", null],
+      "description": "Source of hook_line (spoken audio, caption text, title, or none found)"
+    },
+    "hook_words": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "Word count of hook line"
+    },
+    "caption_words": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "Total word count of caption"
+    },
+    "hashtags": {
+      "type": ["array", "null"],
+      "items": {
+        "type": "string"
+      },
+      "description": "List of hashtags used in caption"
+    },
+    "hashtag_count": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "Total number of hashtags"
+    },
+    "mentions_count": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "Total number of @mentions"
+    },
+    "cta_type": {
+      "type": ["string", "null"],
+      "enum": ["follow", "comment", "save", "share", "link", "dm", "subscribe", "watch_next", "none", "other", null],
+      "description": "Call-to-action type"
+    },
+    "cta_written": {
+      "type": ["string", "null"],
+      "description": "Explicit written CTA (if any)"
+    },
+    "cta_spoken": {
+      "type": ["string", "null"],
+      "description": "Spoken CTA (if any)"
+    },
+    "language": {
+      "type": ["string", "null"],
+      "description": "Detected language code (e.g., 'en', 'hi')"
+    },
+    "transcript_source": {
+      "type": ["string", "null"],
+      "enum": ["youtube_captions_manual", "youtube_captions_asr", "deepgram", "manual", "none", "not_applicable", null],
+      "description": "Source of transcript"
+    },
+    "transcript_confidence": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Confidence score for transcript accuracy (0-1)"
+    },
+    "transcript_status": {
+      "type": ["string", "null"],
+      "enum": ["ok", "low_confidence", "missing", "not_applicable", null],
+      "description": "Status of transcript availability and quality"
+    },
+    "transcript_words": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "Word count of transcript"
+    },
+    "views": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "Total views (latest snapshot)"
+    },
+    "reach": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "Unique reach"
+    },
+    "likes": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "Like count"
+    },
+    "comments": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "Comment count"
+    },
+    "saves": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "Save/bookmark count"
+    },
+    "shares": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "Share count"
+    },
+    "replies": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "Reply count (YT comment replies)"
+    },
+    "total_interactions": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "Sum of all interactions"
+    },
+    "follows": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "Account follows gained (IG feed/carousel only, null on Reels)"
+    },
+    "profile_visits": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "Profile visits from this post"
+    },
+    "profile_activity": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "Total profile activity (sum of visits and taps)"
+    },
+    "link_clicks": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "Clicks on external links"
+    },
+    "story_taps_forward": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "Forward swipes on story"
+    },
+    "story_taps_back": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "Back swipes on story"
+    },
+    "story_exits": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "Story exits"
+    },
+    "story_swipes_forward": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "Forward swipes on story (IG metric)"
+    },
+    "avg_watch_time_sec": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "description": "Average watch time in seconds (video content)"
+    },
+    "total_watch_time_sec": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "description": "Total watch time in seconds (cumulative)"
+    },
+    "skip_rate": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Proportion of viewers who skipped (Reels)"
+    },
+    "followers_at_ingest": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "Follower count at time of ingest"
+    },
+    "yt_impressions": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "YouTube impressions (API analytics)"
+    },
+    "yt_impressions_ctr": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "maximum": 1,
+      "description": "YouTube impressions click-through rate"
+    },
+    "yt_avg_view_pct": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "maximum": 1,
+      "description": "YouTube average view duration as % of video length"
+    },
+    "yt_retention_30s": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "maximum": 1,
+      "description": "YouTube retention at 30 seconds"
+    },
+    "yt_subs_gained": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "YouTube subscriptions gained"
+    },
+    "yt_analytics_source": {
+      "type": ["string", "null"],
+      "enum": ["manual", "api", "none", null],
+      "description": "Source of YouTube analytics data"
+    },
+    "yt_analytics_at": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "Timestamp of last YouTube analytics fetch"
+    },
+    "metrics_age": {
+      "type": ["string", "null"],
+      "enum": ["none", "24h", "7d", "30d", null],
+      "description": "Age of metrics snapshot"
+    },
+    "metrics_fetched_at": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "Timestamp when metrics were last fetched"
+    },
+    "metrics_final": {
+      "type": ["boolean", "null"],
+      "description": "Whether metrics are final (30-day mark reached)"
+    },
+    "next_refresh_at": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "Scheduled time for next metrics refresh"
+    },
+    "views_24h": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "Views in 24h snapshot"
+    },
+    "reach_24h": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "Reach in 24h snapshot"
+    },
+    "interactions_24h": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "Total interactions in 24h snapshot"
+    },
+    "views_7d": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "Views in 7d snapshot"
+    },
+    "reach_7d": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "Reach in 7d snapshot"
+    },
+    "interactions_7d": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "Total interactions in 7d snapshot"
+    },
+    "interactions": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "Total interactions (derived: sum of likes, comments, saves, shares, replies)"
+    },
+    "engagement_rate": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Engagement rate: interactions / views"
+    },
+    "engagement_rate_reach": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Engagement rate against reach (alternative denominator)"
+    },
+    "like_rate": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Like rate: likes / views"
+    },
+    "comment_rate": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Comment rate: comments / views"
+    },
+    "save_rate": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Save rate: saves / views"
+    },
+    "share_rate": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Share rate: shares / views"
+    },
+    "hook_rate": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Hook rate: (1 - skip_rate) for Reels, or yt_retention_30s for YouTube"
+    },
+    "retention_rate": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Retention rate: min(1, avg_watch_time / duration) or yt_avg_view_pct"
+    },
+    "conversion_rate": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Conversion rate: follows / views (null on Reels)"
+    },
+    "profile_visit_rate": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Profile visit rate: profile_visits / views"
+    },
+    "link_click_rate": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Link click rate: link_clicks / views"
+    },
+    "story_exit_rate": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Story exit rate: story_exits / views"
+    },
+    "reply_rate": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Reply rate: replies / views (YT)"
+    },
+    "views_per_follower": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "description": "Views per follower at ingest time"
+    },
+    "interactions_per_follower": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "description": "Interactions per follower at ingest time"
+    },
+    "views_share_24h": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Share of 24h views versus all recent posts"
+    },
+    "engagement_index": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "description": "Engagement rate / baseline median for same format_class"
+    },
+    "views_index": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "description": "Views / baseline median for same format_class"
+    },
+    "baseline_version": {
+      "type": ["string", "null"],
+      "description": "Version/date of baseline used for index calculations"
+    },
+    "comments_fetched": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "Count of comments in the payload's text.comments"
+    },
+    "comments_fetched_at": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "Timestamp when comments were fetched"
+    },
+    "comments_truncated": {
+      "type": ["boolean", "null"],
+      "description": "Whether comment list was truncated (limited to 50)"
+    },
+    "comment_sentiment": {
+      "type": ["string", "null"],
+      "enum": ["positive", "mixed", "negative", null],
+      "description": "Overall sentiment of comments"
+    },
+    "comment_themes": {
+      "type": ["array", "null"],
+      "items": {
+        "type": "string"
+      },
+      "description": "Extracted themes from comment analysis"
+    },
+    "comment_questions_count": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "Number of question-form comments"
+    }
+  },
+  "additionalProperties": false
+}

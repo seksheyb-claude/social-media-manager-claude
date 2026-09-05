@@ -1,0 +1,45 @@
+{
+  "kind": "youtube#captionListResponse",
+  "etag": "etag_list_captions",
+  "items": [
+    {
+      "kind": "youtube#caption",
+      "id": "caption_track_001",
+      "snippet": {
+        "videoId": "yt_video_001",
+        "language": "en",
+        "name": "",
+        "trackKind": "standard",
+        "isDraft": false,
+        "isAutoSynced": false,
+        "status": "serving"
+      }
+    },
+    {
+      "kind": "youtube#caption",
+      "id": "caption_track_002",
+      "snippet": {
+        "videoId": "yt_video_001",
+        "language": "en",
+        "name": "auto-generated",
+        "trackKind": "asr",
+        "isDraft": false,
+        "isAutoSynced": true,
+        "status": "serving"
+      }
+    },
+    {
+      "kind": "youtube#caption",
+      "id": "caption_track_403",
+      "snippet": {
+        "videoId": "yt_video_003",
+        "language": "en",
+        "name": "",
+        "trackKind": "standard",
+        "isDraft": false,
+        "isAutoSynced": false,
+        "status": "serving"
+      }
+    }
+  ]
+}

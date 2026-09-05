@@ -1,0 +1,38 @@
+{
+  "data": [
+    {"name": "reach", "period": "day", "values": [{"value": 8120, "end_time": "2026-09-04T07:00:00+0000"}], "title": "Reach", "id": "17841400000000000/insights/reach/day"},
+    {"name": "views", "period": "day", "values": [{"value": 11940, "end_time": "2026-09-04T07:00:00+0000"}], "title": "Views", "id": "17841400000000000/insights/views/day"},
+    {"name": "accounts_engaged", "period": "day", "values": [{"value": 2310, "end_time": "2026-09-04T07:00:00+0000"}], "title": "Accounts engaged", "id": "17841400000000000/insights/accounts_engaged/day"},
+    {"name": "total_interactions", "period": "day", "values": [{"value": 3105, "end_time": "2026-09-04T07:00:00+0000"}], "title": "Total interactions", "id": "17841400000000000/insights/total_interactions/day"},
+    {"name": "follows_and_unfollows", "period": "day", "values": [{"value": {"follows": 214, "unfollows": 38}, "end_time": "2026-09-04T07:00:00+0000"}], "title": "Follows and unfollows", "id": "17841400000000000/insights/follows_and_unfollows/day"},
+    {
+      "name": "online_followers",
+      "period": "lifetime",
+      "values": [{"value": {"0": 120, "6": 340, "9": 980, "12": 1540, "15": 1210, "18": 2430, "19": 2810, "20": 2990, "21": 2650, "22": 1740, "23": 610}}],
+      "title": "Online followers",
+      "id": "17841400000000000/insights/online_followers/lifetime"
+    },
+    {
+      "name": "engaged_audience_demographics",
+      "period": "lifetime",
+      "values": [{"value": {
+        "city": {"Mumbai, Maharashtra": 4210, "Bengaluru, Karnataka": 3120, "Delhi": 2440},
+        "country": {"IN": 41200, "AE": 3100, "US": 2900, "GB": 1400},
+        "gender_age": {"F.18-24": 9800, "F.25-34": 14200, "M.18-24": 4100, "M.25-34": 6200}
+      }}],
+      "title": "Engaged audience demographics",
+      "id": "17841400000000000/insights/engaged_audience_demographics/lifetime"
+    },
+    {
+      "name": "follower_demographics",
+      "period": "lifetime",
+      "values": [{"value": {
+        "city": {"Mumbai, Maharashtra": 6800, "Bengaluru, Karnataka": 4900, "Pune, Maharashtra": 2100},
+        "country": {"IN": 68400, "AE": 4200, "US": 3800, "GB": 2100},
+        "gender_age": {"F.18-24": 15200, "F.25-34": 22100, "M.18-24": 6800, "M.25-34": 9400}
+      }}],
+      "title": "Follower demographics",
+      "id": "17841400000000000/insights/follower_demographics/lifetime"
+    }
+  ]
+}

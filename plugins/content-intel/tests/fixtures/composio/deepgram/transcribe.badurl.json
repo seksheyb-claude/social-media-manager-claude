@@ -1,0 +1,5 @@
+{
+  "err_code": "INVALID_URL",
+  "err_msg": "The URL provided did not return a valid media file, or the file could not be reached. Confirm the media_url is public and unexpired.",
+  "request_id": "req_deepgram_badurl_0001"
+}

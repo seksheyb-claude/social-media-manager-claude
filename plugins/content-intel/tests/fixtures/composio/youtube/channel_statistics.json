@@ -1,0 +1,22 @@
+{
+  "kind": "youtube#channelListResponse",
+  "etag": "etag_channel_statistics",
+  "items": [
+    {
+      "kind": "youtube#channel",
+      "id": "UC_client_channel_id_0001",
+      "snippet": {
+        "title": "The Client Channel",
+        "publishedAt": "2021-03-11T00:00:00Z",
+        "country": "IN"
+      },
+      "statistics": {
+        "viewCount": "4820311",
+        "subscriberCount": "62400",
+        "hiddenSubscriberCount": false,
+        "videoCount": "214"
+      },
+      "contentDetails": {"relatedPlaylists": {"uploads": "UU_client_channel_id_0001"}}
+    }
+  ]
+}

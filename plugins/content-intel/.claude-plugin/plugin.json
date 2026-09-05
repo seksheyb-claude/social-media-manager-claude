@@ -1,0 +1,10 @@
+{
+  "name": "content-intel",
+  "version": "0.1.0",
+  "description": "Generic AI social-media strategist. One client = one workspace = one wiki-pipeline vault. Ingests Instagram + YouTube via Composio (metrics, transcripts, comments) into raw notes, derives pillars/hooks/tones/audience/insights/recommendations/calendar briefs, and hands atomization to /wiki-ingest and questions to /wiki-query + qmd.",
+  "author": { "name": "Sekshey" },
+  "homepage": "https://github.com/seksheyb/socialMediaManagerClaude",
+  "repository": "https://github.com/seksheyb/socialMediaManagerClaude",
+  "license": "MIT",
+  "keywords": ["instagram", "youtube", "social-media", "content-strategy", "obsidian", "composio", "wiki-pipeline", "qmd"]
+}
