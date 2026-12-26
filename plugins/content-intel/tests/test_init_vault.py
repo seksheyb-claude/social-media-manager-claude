@@ -6,6 +6,7 @@ satisfies the (read-only) wiki-pipeline plugin's real validators by copying
 the golden atom set (tests/golden/atoms/, one atom per category) into the
 vault's governed root and running validate_atom.py + gates.py from that
 plugin. Also covers idempotence, --force, and placeholder rendering."""
+import os
 import json
 import shutil
 import subprocess
@@ -20,13 +21,9 @@ INIT_VAULT = SCRIPTS / "init_vault.py"
 GOLDEN_ATOMS = PLUGIN_ROOT / "tests" / "golden" / "atoms"
 SCRATCH_VAULT = PLUGIN_ROOT / "tests" / "scratch-vault"
 
-# The wiki-pipeline plugin (not part of this repo; never modified by us) —
-# see the task brief for this exact local-agent-mode path.
-WIKI_ROOT = Path(
-    "/Users/sekshey/Library/Application Support/Claude/local-agent-mode-sessions/"
-    "d02cc727-7681-40db-aff2-878a43a950da/47828316-d8fb-4bb6-8adf-f583f8170675/"
-    "rpm/plugin_01P6DK7M9d5fn86CHKkHXm1m"
-)
+# The wiki-pipeline plugin (not part of this repo; never modified by us).
+# Set WIKI_PIPELINE_ROOT to its folder to run these tests.
+WIKI_ROOT = Path(os.environ.get("WIKI_PIPELINE_ROOT", ""))
 VALIDATE_ATOM = WIKI_ROOT / "scripts" / "validate_atom.py"
 GATES = WIKI_ROOT / "scripts" / "gates.py"
 
@@ -34,7 +31,7 @@ SLUG = "acme"
 
 pytestmark = pytest.mark.skipif(
     not (WIKI_ROOT / "scripts" / "wikilib.py").exists(),
-    reason="wiki-pipeline plugin not found at the expected local-agent-mode path",
+    reason="set WIKI_PIPELINE_ROOT to a wiki-pipeline plugin folder",
 )
 
 # Expected contract tree size: CLAUDE.md + its 8 @imports (note-format,
