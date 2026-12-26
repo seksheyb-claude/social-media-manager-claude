@@ -34,11 +34,7 @@ import baseline  # noqa: E402
 
 SCRATCH_ROOT = Path(__file__).resolve().parent / "scratch-vault-core"
 
-WIKI_PIPELINE_ROOT = (
-    "/Users/sekshey/Library/Application Support/Claude/local-agent-mode-sessions/"
-    "d02cc727-7681-40db-aff2-878a43a950da/47828316-d8fb-4bb6-8adf-f583f8170675/"
-    "rpm/plugin_01P6DK7M9d5fn86CHKkHXm1m"
-)
+WIKI_PIPELINE_ROOT = os.environ.get("WIKI_PIPELINE_ROOT", "")
 
 
 @pytest.fixture
@@ -532,6 +528,10 @@ def test_ci_config_validate_ok(vault):
 # find_wiki_pipeline.py (subprocess: exercises env-var search order)
 # --------------------------------------------------------------------------
 
+@pytest.mark.skipif(
+    not (Path(WIKI_PIPELINE_ROOT) / "scripts" / "wikilib.py").exists(),
+    reason="set WIKI_PIPELINE_ROOT to a wiki-pipeline plugin folder",
+)
 def test_find_wiki_pipeline_env(tmp_path):
     isolated_home = tmp_path / "home"
     isolated_home.mkdir()

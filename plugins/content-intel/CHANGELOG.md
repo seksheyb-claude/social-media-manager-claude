@@ -86,13 +86,13 @@
 
 ### Installation
 ```bash
-/plugin marketplace add seksheyb/socialMediaManagerClaude
+/plugin marketplace add seksheyb-claude/social-media-manager-claude
 /plugin install content-intel@sekshey-content-intel
 ```
 
 Or for local development:
 ```bash
-/plugin marketplace add /Users/sekshey/IdeaProjects/claudePlugins/socialMediaManagerClaude
+/plugin marketplace add /path/to/social-media-manager-claude
 /plugin install content-intel@sekshey-content-intel
 ```
 

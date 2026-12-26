@@ -38,14 +38,14 @@ Before installing content-intel, have these ready:
 ### Via the marketplace (once repo is published)
 
 ```bash
-/plugin marketplace add seksheyb/socialMediaManagerClaude
+/plugin marketplace add seksheyb-claude/social-media-manager-claude
 /plugin install content-intel@sekshey-content-intel
 ```
 
 ### Local development (testing this repo)
 
 ```bash
-/plugin marketplace add /Users/sekshey/IdeaProjects/claudePlugins/socialMediaManagerClaude
+/plugin marketplace add /path/to/social-media-manager-claude
 /plugin install content-intel@sekshey-content-intel
 ```
 
@@ -83,7 +83,7 @@ in both hosts; the only difference is how Composio is connected.
 
 | | Claude Code (CLI / desktop Code tab) | Cowork |
 |---|---|---|
-| Install plugin | `/plugin marketplace add seksheyb/socialMediaManagerClaude` then `/plugin install content-intel@sekshey-content-intel` | Add this repo as a plugin marketplace in Cowork's plugin manager and install `content-intel` |
+| Install plugin | `/plugin marketplace add seksheyb-claude/social-media-manager-claude` then `/plugin install content-intel@sekshey-content-intel` | Add this repo as a plugin marketplace in Cowork's plugin manager and install `content-intel` |
 | Composio | shipped `.mcp.json` server; authenticate once with `/mcp` | add **Composio** as a claude.ai connector (Settings → Connectors); tools then appear with a connector prefix, which `ci-doctor` detects |
 | Workspace | open the client folder in the terminal | pick the client folder as the Cowork project folder |
 | Permissions | `.claude/settings.json` written by `/ci-init` | Cowork's own folder permissions; grant access to the client folder AND the vault folder `~/Obsidian/<Client>` |
@@ -266,4 +266,4 @@ MIT. See LICENSE in the repository.
 
 ## Contact
 
-For bugs, features, or questions: [sekshey@gmail.com](mailto:sekshey@gmail.com)
+For bugs, features, or questions: [open an issue](https://github.com/seksheyb-claude/social-media-manager-claude/issues)
